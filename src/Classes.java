@@ -30,8 +30,8 @@ void main() {
     // Create two `Point` objects: one representing the point (2, 5) and stored
     // in the variable `pointOne`, and the other representing the point (3, 0)
     // and stored in the variable `pointTwo`.
-    Point pointOne = new Point(0,0);
-    Point pointTwo = new Point(0,3);
+    Point pointOne = new Point(5,8);
+    Point pointTwo = new Point(5,8);
 
     // On two separate lines, print the x-coordinate of pointOne,
     // and the y-coordinate of pointTwo, using the `Point` class's getter functions.
@@ -66,7 +66,7 @@ void main() {
     if (pointOne.getX() == 0) {
         System.out.println("p1 y-axis");
     }
-    if (pointOne == Point.ORIGIN) {
+    if (pointOne.getX() == Point.ORIGIN.getX() && pointOne.getY() == Point.ORIGIN.getY()) {
         System.out.println("p1 origin");
     }
     if (pointTwo.getY() == 0) {
@@ -75,7 +75,7 @@ void main() {
     if (pointTwo.getX() == 0) {
         System.out.println("p2 y-axis");
     }
-    if (pointTwo == Point.ORIGIN) {
+    if (pointTwo.getX() == Point.ORIGIN.getX() && pointTwo.getY() == Point.ORIGIN.getY()) {
         System.out.println("p2 origin");
     }
 
@@ -86,5 +86,11 @@ void main() {
     // HINT: You might find it convenient to assign the result of the equality
     // check to a variable first, such as `pointsEqual`, then check the boolean
     // value of that in conditional statements.
-
+    boolean pointsEqual = (pointOne.getX() == pointTwo.getX() && pointOne.getY() == pointTwo.getY());
+    if (pointsEqual == true) {
+        System.out.println("p1 equals p2!");
+    }
+    else {
+        System.out.println("p1 does not equal p2");
+    }
 }
